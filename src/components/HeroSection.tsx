@@ -1,13 +1,21 @@
 import React, { useState } from 'react';
-import { ArrowDown, ArrowUpRight, Download, User } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Check, Download, FileText, User } from 'lucide-react';
 import { useTypingEffect } from '../hooks/useTypingEffect';
 import type { ProfileData } from '../types/portfolio';
 
 interface HeroSectionProps {
   profile: ProfileData;
+  onDownloadResume: () => void;
+  onPreviewResume: () => void;
+  resumeDownloaded: boolean;
 }
 
-export const HeroSection: React.FC<HeroSectionProps> = ({ profile }) => {
+export const HeroSection: React.FC<HeroSectionProps> = ({
+  profile,
+  onDownloadResume,
+  onPreviewResume,
+  resumeDownloaded,
+}) => {
   const { text: typedRole, isReducedMotion } = useTypingEffect(profile.typingRoles);
   const [imageError, setImageError] = useState(false);
 
@@ -48,16 +56,34 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ profile }) => {
                 {profile.introduction}
               </p>
 
-              {/* Primary CTA & GitHub Link */}
-              <div className="mt-8 flex flex-wrap items-center gap-4">
-                <a
-                  href={profile.resumeUrl}
-                  download={profile.resumeFilename}
-                  className="inline-flex min-h-[44px] items-center justify-center gap-2.5 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] dark:bg-[#3B82F6] dark:hover:bg-[#2563EB] px-6 py-3 text-sm font-medium text-white transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
+              {/* Primary CTA, Preview Resume & GitHub Link */}
+              <div className="mt-8 flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={onDownloadResume}
+                  className="inline-flex min-h-[44px] items-center justify-center gap-2.5 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] dark:bg-[#3B82F6] dark:hover:bg-[#2563EB] px-6 py-3 text-sm font-medium text-white transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
                 >
-                  <Download className="h-4 w-4" aria-hidden="true" />
-                  <span>Download Resume</span>
-                </a>
+                  {resumeDownloaded ? (
+                    <>
+                      <Check className="h-4 w-4" aria-hidden="true" />
+                      <span>Resume Downloaded</span>
+                    </>
+                  ) : (
+                    <>
+                      <Download className="h-4 w-4" aria-hidden="true" />
+                      <span>Download Resume</span>
+                    </>
+                  )}
+                </button>
+
+                <button
+                  type="button"
+                  onClick={onPreviewResume}
+                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 px-5 py-3 text-sm font-medium text-zinc-900 dark:text-zinc-100 transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
+                >
+                  <FileText className="h-4 w-4 text-zinc-500 dark:text-zinc-400" aria-hidden="true" />
+                  <span>View Resume</span>
+                </button>
 
                 <a
                   href={profile.links.github}

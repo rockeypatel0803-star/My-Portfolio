@@ -1,16 +1,20 @@
 import React from 'react';
-import { ArrowUpRight, Download, Globe, Mail } from 'lucide-react';
+import { ArrowUpRight, Check, Download, Globe, Mail } from 'lucide-react';
 import { TechIcon } from './TechIcon';
 import type { ProfileData } from '../types/portfolio';
 
 interface ContactSectionProps {
   profile: ProfileData;
   sectionNumber: string;
+  onDownloadResume: () => void;
+  resumeDownloaded: boolean;
 }
 
 export const ContactSection: React.FC<ContactSectionProps> = ({
   profile,
   sectionNumber,
+  onDownloadResume,
+  resumeDownloaded,
 }) => {
   return (
     <section id="contact" className="py-16 sm:py-20">
@@ -50,26 +54,34 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
             </a>
 
             {/* Resume Download */}
-            <a
-              href={profile.resumeUrl}
-              download={profile.resumeFilename}
-              className="group flex items-center justify-between rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 p-5 hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
+            <button
+              type="button"
+              onClick={onDownloadResume}
+              className="group flex items-center justify-between rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 p-5 text-left hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
             >
               <div className="flex items-center gap-3.5 min-w-0">
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-zinc-100 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200">
-                  <Download className="h-5 w-5" aria-hidden="true" />
+                  {resumeDownloaded ? (
+                    <Check className="h-5 w-5 text-[#2563EB] dark:text-[#60A5FA]" aria-hidden="true" />
+                  ) : (
+                    <Download className="h-5 w-5" aria-hidden="true" />
+                  )}
                 </div>
                 <div className="min-w-0">
                   <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
                     Resume
                   </p>
                   <p className="font-display text-sm font-semibold text-zinc-950 dark:text-zinc-50 truncate">
-                    Download PDF
+                    {resumeDownloaded ? 'Downloaded PDF' : 'Download PDF'}
                   </p>
                 </div>
               </div>
-              <Download className="h-4 w-4 shrink-0 text-zinc-400 group-hover:text-[#2563EB] dark:group-hover:text-[#60A5FA] transition-colors" aria-hidden="true" />
-            </a>
+              {resumeDownloaded ? (
+                <Check className="h-4 w-4 shrink-0 text-[#2563EB] dark:text-[#60A5FA]" aria-hidden="true" />
+              ) : (
+                <Download className="h-4 w-4 shrink-0 text-zinc-400 group-hover:text-[#2563EB] dark:group-hover:text-[#60A5FA] transition-colors" aria-hidden="true" />
+              )}
+            </button>
 
             {/* Domain */}
             {profile.domain && (

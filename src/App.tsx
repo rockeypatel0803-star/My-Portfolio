@@ -17,6 +17,8 @@ import { CertificationsSection } from './components/CertificationsSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { ProjectModal } from './components/ProjectModal';
+import { ResumeModal } from './components/ResumeModal';
+import { downloadResumePdf } from './utils/resumeDownload';
 import type {
   AchievementItem,
   CertificationItem,
@@ -39,8 +41,25 @@ export default function App() {
     project: ProjectItem | null;
     technologies: string[];
   }>({ project: null, technologies: [] });
+  const [resumeModalOpen, setResumeModalOpen] = useState(false);
+  const [resumeDownloaded, setResumeDownloaded] = useState(false);
 
   const hasCertifications = certifications.length > 0;
+  const resumePayload = {
+    profile,
+    education,
+    skills: skillCategories,
+    projects,
+    achievements,
+  };
+
+  const handleDownloadResume = async () => {
+    await downloadResumePdf(profile.resumeUrl, profile.resumeFilename, resumePayload);
+    setResumeDownloaded(true);
+    window.setTimeout(() => {
+      setResumeDownloaded(false);
+    }, 2600);
+  };
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FAFAFA] text-[#09090B] dark:bg-[#09090B] dark:text-[#FAFAFA] transition-colors duration-200">
@@ -54,7 +73,12 @@ export default function App() {
       <Navbar name={profile.name} theme={theme} onToggleTheme={toggleTheme} />
 
       <main id="main-content" className="flex-1">
-        <HeroSection profile={profile} />
+        <HeroSection
+          profile={profile}
+          onDownloadResume={handleDownloadResume}
+          onPreviewResume={() => setResumeModalOpen(true)}
+          resumeDownloaded={resumeDownloaded}
+        />
         <AboutSection profile={profile} />
         <EducationSection items={education} />
         <SkillsSection categories={skillCategories} />
@@ -70,6 +94,8 @@ export default function App() {
         <ContactSection
           profile={profile}
           sectionNumber={hasCertifications ? '07' : '06'}
+          onDownloadResume={handleDownloadResume}
+          resumeDownloaded={resumeDownloaded}
         />
       </main>
 
@@ -79,6 +105,14 @@ export default function App() {
         project={modalState.project}
         technologies={modalState.technologies}
         onClose={() => setModalState({ project: null, technologies: [] })}
+      />
+
+      <ResumeModal
+        open={resumeModalOpen}
+        onClose={() => setResumeModalOpen(false)}
+        onDownload={handleDownloadResume}
+        downloaded={resumeDownloaded}
+        data={resumePayload}
       />
     </div>
   );
