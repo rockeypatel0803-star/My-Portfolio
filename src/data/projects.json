@@ -1,0 +1,13 @@
+{
+  "projects": [
+    {
+      "name": "Maatri-Shishu",
+      "repoName": "maatri-shishu-healthcare-pwa",
+      "description": "A shared workspace for people who connect mothers, children and care in their community.",
+      "repository": "https://github.com/rockeypatel0803-star/maatri-shishu-healthcare-pwa",
+      "featured": true,
+      "image": "/src/assets/images/maatri_shishu_showcase_1796406869279.jpg",
+      "technologies": []
+    }
+  ]
+}

@@ -1,11 +1,24 @@
-<div align="center">
+# Rockey Patel — Personal Portfolio
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Personal developer portfolio for **Rockey Patel** (`rockeypatel.com.np`), an aspiring software engineer and Electronics Engineering student.
 
-  <h1>Built with AI Studio</h2>
+## Updating Portfolio Content via GitHub
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+All portfolio content is managed in JSON files inside `src/data/`:
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+- `src/data/profile.json` — Name, title, typing roles, bio, career objective, portrait path, resume path, and social links (`linkedin`, `email`).
+- `src/data/education.json` — Academic institutions, degree, year, and GPA.
+- `src/data/skills.json` — Categorized technical skills and icons.
+- `src/data/projects.json` — Featured projects (e.g., **Maatri-Shishu**). Additional public repositories are fetched automatically from the GitHub REST API.
+- `src/data/achievements.json` — Hackathon placements and awards (e.g., **NEXUS 1.0 – BLOODLINK**).
+- `src/data/certifications.json` — Add entries to display the Certifications section (hidden automatically when empty).
 
-</div>
+Replace `public/assets/resume.pdf` with your updated PDF resume at any time without modifying application code.
+
+## Development
+
+```bash
+npm install
+npm run dev
+npm run build
+```

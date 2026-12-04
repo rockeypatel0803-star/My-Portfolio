@@ -1,0 +1,50 @@
+{
+  "categories": [
+    {
+      "id": "languages",
+      "name": "Programming Languages",
+      "items": [
+        { "name": "C++", "iconKey": "cpp" },
+        { "name": "Python", "iconKey": "python" },
+        { "name": "PHP", "iconKey": "php" }
+      ]
+    },
+    {
+      "id": "frontend",
+      "name": "Frontend Development",
+      "items": [
+        { "name": "HTML", "iconKey": "html" },
+        { "name": "CSS", "iconKey": "css" },
+        { "name": "JavaScript", "iconKey": "javascript" },
+        { "name": "Next.js", "iconKey": "nextjs" },
+        { "name": "Tailwind CSS", "iconKey": "tailwind" }
+      ]
+    },
+    {
+      "id": "backend",
+      "name": "Backend and Development Services",
+      "items": [
+        { "name": "Supabase", "iconKey": "supabase" }
+      ]
+    },
+    {
+      "id": "databases",
+      "name": "Databases",
+      "items": [
+        { "name": "PostgreSQL", "iconKey": "postgresql" },
+        { "name": "MongoDB", "iconKey": "mongodb" },
+        { "name": "MySQL", "iconKey": "mysql" }
+      ]
+    },
+    {
+      "id": "tools",
+      "name": "Development Tools",
+      "items": [
+        { "name": "Git", "iconKey": "git" },
+        { "name": "GitHub", "iconKey": "github" },
+        { "name": "Visual Studio Code", "iconKey": "vscode" },
+        { "name": "AI development tools", "iconKey": "ai" }
+      ]
+    }
+  ]
+}

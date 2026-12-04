@@ -1,0 +1,25 @@
+{
+  "education": [
+    {
+      "institution": "Oxford College of Management and Engineering",
+      "degree": "Bachelor's in Electronics Engineering",
+      "academicYear": "First Year",
+      "gpa": "3.14",
+      "status": "In Progress",
+      "highlights": [
+        "Pursuing foundational engineering coursework alongside software development and AI self-study.",
+        "Active participant in technical hackathons and collaborative engineering builds."
+      ]
+    },
+    {
+      "institution": "Higher Secondary Education (+2)",
+      "degree": "+2 Completed",
+      "academicYear": "Previous Qualification",
+      "gpa": "",
+      "status": "Completed",
+      "highlights": [
+        "Completed secondary foundation in science and mathematics prior to entering Electronics Engineering."
+      ]
+    }
+  ]
+}
